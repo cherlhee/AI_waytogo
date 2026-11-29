@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JCRADAR</title>
+
+
+
+    <!-- common css file -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        /* Page background */
+        body {
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* Navigation bar */
+        nav {
+            display: flex;
+            align-items: center;
+            background-color: #101820;
+            padding: 0 40px;
+        }
+
+        /* Company logo */
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+        }
+
+        /* Navigation links */
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 20px 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            background-color: #008cff;
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+        }
+
+        /* Dropdown menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background-color: #101820;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        /* Dropdown links */
+        .dropdown-content a {
+            padding: 15px 25px;
+        }
+
+        /* Show dropdown menu */
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">JCRADAR</div>
+
+        <a href="index.html">Home</a>
+
+        <a href="company.html">Company</a>
+
+        <div class="dropdown">
+
+            <a href="#technology">Technology ▾</a>
+
+            <div class="dropdown-content">
+
+                <a href="technology/ai.html">AI</a>
+
+                <a href="technology/radar.html">RADAR</a>
+
+                <a href="technology/slam.html">SLAM</a>
+
+                <a href="technology/robot.html">ROBOT</a>
+
+            </div>
+
+        </div>
+
+        <a href="products.html">Products</a>
+
+        <a href="research.html">R&D</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</body>
+
+</html>
