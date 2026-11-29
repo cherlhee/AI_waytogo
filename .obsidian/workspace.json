@@ -1,5 +1,6 @@
 {
   "main": {
+<<<<<<< HEAD
     "id": "20169dcccc85b7fc",
     "type": "split",
     "children": [
@@ -9,16 +10,35 @@
         "children": [
           {
             "id": "5c20bf9b24d33ea8",
+=======
+    "id": "f7461097b82ab744",
+    "type": "split",
+    "children": [
+      {
+        "id": "14dc4111bdd6e3d4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "04a9a4112bb4a3db",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
+<<<<<<< HEAD
                 "file": "RESEARCH/APFC/report.apfc.md",
+=======
+                "file": "HOMEPAGE/Folder structure.md",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
+<<<<<<< HEAD
               "title": "report.apfc"
+=======
+              "title": "Folder structure"
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             }
           }
         ]
@@ -27,6 +47,7 @@
     "direction": "vertical"
   },
   "left": {
+<<<<<<< HEAD
     "id": "97af0ed90c04b254",
     "type": "split",
     "children": [
@@ -36,6 +57,17 @@
         "children": [
           {
             "id": "338590dc8defbb66",
+=======
+    "id": "3d3b5126ffc86907",
+    "type": "split",
+    "children": [
+      {
+        "id": "c92d260c66d7902a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "625a435030e0f2a1",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -50,7 +82,11 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "f7806f40f3e43e5a",
+=======
+            "id": "286426e27a5af22d",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "search",
@@ -67,7 +103,11 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "2edbd7963868b71e",
+=======
+            "id": "b3cfb3b55c4b25d5",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -86,6 +126,7 @@
     "width": 300
   },
   "right": {
+<<<<<<< HEAD
     "id": "8b2e3bcc8627b30f",
     "type": "split",
     "children": [
@@ -95,11 +136,26 @@
         "children": [
           {
             "id": "df43c3bef9785c9f",
+=======
+    "id": "a7f692f51359fbd3",
+    "type": "split",
+    "children": [
+      {
+        "id": "cfbc4f2cf65d412e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6ccd76f265e50829",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
+<<<<<<< HEAD
                 "file": "RESEARCH/APFC/report.apfc.md",
+=======
+                "file": "HOMEPAGE/Folder structure.md",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,12 +169,20 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "272f8acf6584387e",
+=======
+            "id": "d92650156835ae5c",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
+<<<<<<< HEAD
                 "file": "RESEARCH/APFC/report.apfc.md",
+=======
+                "file": "HOMEPAGE/Folder structure.md",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -127,7 +191,11 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "3809bd4af971ff84",
+=======
+            "id": "c146768f5ea7dde0",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -142,7 +210,11 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "3966830f16fa0823",
+=======
+            "id": "8028406cd2c2d387",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -156,12 +228,20 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "fc212c177fa3216c",
+=======
+            "id": "448cf86f48ab1cc3",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
+<<<<<<< HEAD
                 "file": "RESEARCH/APFC/report.apfc.md",
+=======
+                "file": "HOMEPAGE/Folder structure.md",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -171,7 +251,11 @@
             }
           },
           {
+<<<<<<< HEAD
             "id": "f35f1479836ecc12",
+=======
+            "id": "4cbcb247dd633e4f",
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
             "type": "leaf",
             "state": {
               "type": "custom-frames-chatgpt",
@@ -185,7 +269,11 @@
       }
     ],
     "direction": "horizontal",
+<<<<<<< HEAD
     "width": 740.5
+=======
+    "width": 1024.5
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -200,6 +288,7 @@
       "obsidian-custom-frames:Open chatGPT": false
     }
   },
+<<<<<<< HEAD
   "active": "5c20bf9b24d33ea8",
   "lastOpenFiles": [
     "RESEARCH/APFC/산학융합R&D과제계획서_스캔본.pdf",
@@ -208,5 +297,22 @@
     "RESEARCH/APFC/APFC,component.md",
     "RESEARCH/APFC/LM393 기반 PT·CT 영점검출 회로도2.png",
     "RESEARCH/APFC/LM393 기반 PT·CT 영점검출 회로도.png"
+=======
+  "active": "04a9a4112bb4a3db",
+  "lastOpenFiles": [
+    "HOMEPAGE/Font.md",
+    "HOMEPAGE/css/style.css",
+    "HOMEPAGE/css/index.html",
+    "HOMEPAGE/css/새 Edraw.Document.eddx",
+    "HOMEPAGE/css",
+    "HOMEPAGE/새 폴더",
+    "HOMEPAGE/font/Pretendard-1.3.9/web/variable/woff2/PretendardVariable.woff2",
+    "HOMEPAGE/font/Pretendard-1.3.9/web/variable/woff2",
+    "HOMEPAGE/font/Pretendard-1.3.9/web/variable/pretendardvariable.css",
+    "HOMEPAGE/font/Pretendard-1.3.9/web/variable",
+    "HOMEPAGE/font/Pretendard-1.3.9/web/static/woff2-subset/Pretendard-Thin.subset.woff2",
+    "HOMEPAGE/Folder structure.md",
+    "HOMEPAGE/Untitled.md"
+>>>>>>> 56ba1f04219486b0703640d80b5c8fdc128539be
   ]
 }
