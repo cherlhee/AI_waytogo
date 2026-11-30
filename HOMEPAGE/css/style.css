@@ -1,0 +1,81 @@
+
+
+/* =========================================
+   GLOBAL FONT
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Pretendard", sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    background-color: white;
+    color: #111111;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1 {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 36px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: #008cff;
+}
+
+
+
+/* =========================================
+   NAVIGATION TYPOGRAPHY
+========================================= */
+
+
+.logo {
+    font-family: "Pretendard", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: white;
+    margin-right: auto;
+}
+
+nav a {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.dropdown-content a {
+    font-size: 16px;
+    font-weight: 400;
+}
