@@ -51,7 +51,7 @@ SENSORS = {
         "code": "004",
         "standard_save_column": "gradestd_044",
         "standard_table": "st_comcode_set",
-        "standard_column": "std_high",
+        "standard_column": "std_low",
         "standard_where": {"std_item": "io004"}
     },
 
@@ -212,7 +212,7 @@ def score_oil(value, standard):
 
     # 기준 오일온도 이하이면 알람 제외
     if value <= standard:
-        return None
+        return 0
 
     # 기준 오일온도 초과율 계산
     diff = (value - standard) / standard * 100
@@ -297,6 +297,7 @@ SCORE_FUNCTIONS = {
 # ==========================================================
 # 6. 알람단계
 #
+# 7 = 정지 (alarm_007, alarm_029)
 # 0 = 정상
 # 5 = 주의
 # 9 = 경고
@@ -641,6 +642,9 @@ def analyze(cursor, current, previous, device_id):
 
     results = {}
     excluded = alarm_exclusions(current)
+    frequency = to_float(current.get("io029"))
+    currents = [to_float(current.get(c)) for c in ("io007", "io008", "io009")]
+    stopped = (frequency is not None and frequency < 25) or any(v == 0 for v in currents)
 
     for name, sensor in SENSORS.items():
 
@@ -724,7 +728,8 @@ def analyze(cursor, current, previous, device_id):
             "standard": standard,
             "standard_to_save": standard_to_save,
             "score": score,
-            "alarm": None if name in excluded else set_alarm(score),
+            "alarm": (7 if name == "전류평균" and stopped
+                      else 0 if name in excluded else set_alarm(score)),
             "alarm_excluded": excluded.get(name, [])
         }
 
@@ -772,18 +777,21 @@ def save_analysis(cursor, conn, current, results, device_id):
 
         return False
 
+    frequency = to_float(current.get("io029"))
     columns = [
         "comcode",
         "deviceId",
         "input_time",
-        "io029"
+        "io029",
+        "alarm_029"
     ]
 
     values = [
         COM_CODE,
         device_id,
         input_time,
-        to_float(current.get("io029"))
+        frequency,
+        None if frequency is None else (7 if frequency < 25 else 0)
     ]
 
     # 8개 항목의 현재값, 점수, 알람 및 지정된 기준값만 저장
@@ -878,66 +886,53 @@ def get_alarm_cooldown(cursor):
 
 
 def save_alarm(cursor, current, results, device_id):
-    """경고(9) 신규 발생 또는 직전 경고 전송완료(Y) 이후 재발 시 저장.
-
-    comcode/deviceId/std_item별로 별도 상태 관리.
-    N인 미전송 경고의 기존 중복 방지 조건을 유지한다.
-    마지막 알람 발생 후 설정된 제한 시간 동안 재발생을 차단한다.
-    """
+    """경고(9) 및 정지(7)를 동일 업체/호기/항목별 제한시간에 따라 저장한다."""
     excluded = alarm_exclusions(current)
     alarm_dt = str(current["input_time"])[:19]
     alarm_count = 0
-    if not any(r["alarm"] == 9 and name not in excluded for name, r in results.items()):
+    if not any(r["alarm"] == 7 or (r["alarm"] == 9 and name not in excluded)
+               for name, r in results.items()):
         return 0
     cooldown_min = get_alarm_cooldown(cursor)
 
     for name, result in results.items():
-        if name in excluded or result["alarm"] != 9:
+        is_stop = name == "전류평균" and result["alarm"] == 7
+        if not is_stop and (name in excluded or result["alarm"] != 9):
             continue
 
-        code = SENSORS[name]["code"]
         std_item = ALARM_ITEM_NAMES.get(name, name)
 
-        # 직전 ai_analysis 판정 (현재 분석 행보다 과거)
+        # 동일 업체/호기/항목의 마지막 알람 발생 시각만 조회
         cursor.execute(
-            f"""SELECT `alarm_{code}` FROM `ai_analysis`
-                WHERE comcode=%s AND deviceId=%s AND input_time < %s
-                ORDER BY input_time DESC LIMIT 1""",
-            (COM_CODE, device_id, alarm_dt),
-        )
-        row = cursor.fetchone()
-        previous_alarm = int(row[0]) if row and row[0] is not None else None
-
-        # 같은 장비/항목의 가장 최근 발송 상태
-        cursor.execute(
-            """SELECT alarm_send_yn, alarm_dt FROM ai_alarm
+            """SELECT alarm_dt FROM ai_alarm
                WHERE comcode=%s AND deviceId=%s AND std_item=%s
                ORDER BY alarm_dt DESC LIMIT 1""",
             (COM_CODE, device_id, std_item),
         )
         alarm_row = cursor.fetchone()
-        last_send = str(alarm_row[0]).strip().upper() if alarm_row and alarm_row[0] is not None else None
-
-        # 전송 여부와 무관하게 마지막 실제 알람 발생 시각부터 제한
         if alarm_row:
-            elapsed = (parse_time(alarm_dt) - parse_time(alarm_row[1])).total_seconds() / 60
+            elapsed = (parse_time(alarm_dt) - parse_time(alarm_row[0])).total_seconds() / 60
             if elapsed < cooldown_min:
                 print(f"[알람 제한] {device_id} {std_item}: "
                       f"경과={elapsed:.2f}분 / 제한={cooldown_min:g}분")
                 continue
 
-        # 직전 판정도 경고이며 미전송(N)이면 같은 경고로 간주
-        # 전송완료(Y)가 되면 다음 경고 판정에서 다시 1회 저장
-        if previous_alarm == 9 and last_send == "N":
-            continue
-        # 직전 판정이 경고인 상태에서 알람 기록이 없으면 기존 방식대로 중복 방지
-        if previous_alarm == 9 and last_send is None:
-            continue
-
         value = result["value"]
         standard = result["standard"]
         grade = result["score"]
         alarm_cont = f"{std_item} 경고: 현재값={value}, 기준값={standard}"
+        remark = "룰베이스 분석 경고"
+        if is_stop:
+            frequency = to_float(current.get("io029"))
+            currents = [to_float(current.get(c)) for c in ("io007", "io008", "io009")]
+            reasons = []
+            if any(v == 0 for v in currents):
+                reasons.append("정지:전류값0")
+            if frequency is not None and frequency < 25:
+                reasons.append("정지: 주파수25미만")
+            alarm_cont = " / ".join(reasons)
+            grade = None
+            remark = "룰베이스 분석 정지"
 
         cursor.execute(
             """INSERT INTO ai_alarm
@@ -945,11 +940,11 @@ def save_alarm(cursor, current, results, device_id):
                 alarm_cont, remark, alarm_send_yn)
                VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
             (alarm_dt, COM_CODE, device_id, std_item, grade,
-             alarm_cont[:100], "룰베이스 분석 경고", "N"),
+             alarm_cont[:100], remark, "N"),
         )
         alarm_count += 1
-        print(f"[경고 발생] deviceId={device_id} {std_item} "
-              f"이전판정={previous_alarm} 직전전송={last_send} 현재=9")
+        print(f"[알람 발생] deviceId={device_id} {std_item} "
+              f"현재={result['alarm']} / {alarm_cont}")
 
     return alarm_count
 

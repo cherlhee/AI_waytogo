@@ -97,7 +97,7 @@ def recent_rows(conn, comcode, limit, source_time_utc):
     if comcode:
         where += ' AND comcode = %s'
         params.append(comcode)
-    cols = ', '.join('`'+v+'`' for v in SOURCE_COLS.values())
+    cols = ', '.join('`'+v+'`' for v in SOURCE_COLS.values()) + ', `io029`'
     sql = (f'SELECT `comcode`, `deviceId`, `input_time`, {cols} '
            f'FROM `ai_data` {where} ORDER BY `input_time` DESC LIMIT %s')
     params.append(limit)
@@ -344,6 +344,27 @@ def update_actual_temperatures(conn, comcode=None, source_time_utc=False,
         cur.close()
 
 
+def stop_prediction_rows(row):
+    currents = {key: num(row.get(key)) for key in ('io007', 'io008', 'io009')}
+    frequency = num(row.get('io029'))
+    reasons = []
+    if any(value == 0 for value in currents.values()):
+        reasons.append('전류값0')
+    if frequency is not None and frequency < 25:
+        reasons.append('주파수25미만')
+    if not reasons:
+        return []
+    severity = '정지:' + ','.join(reasons)
+    payload = json.dumps({'prediction_kind': 'stopped', 'stop_reasons': reasons,
+                          'prediction_performed': False, **currents, 'io029': frequency},
+                         ensure_ascii=False, allow_nan=False)
+    now = datetime.now()
+    return [(row['comcode'], DEVICE_ID, row['_time'], now,
+             num(row.get('io003')), None, horizon,
+             row['_time'] + timedelta(minutes=horizon), 'CF', payload, severity)
+            for horizon in HORIZONS]
+
+
 def poll_once(conn, artifact, temperature_artifact, comcode, limit, source_time_utc, startup_latest_only):
     rows = recent_rows(conn, comcode, limit, source_time_utc)
     if not rows:
@@ -361,6 +382,15 @@ def poll_once(conn, artifact, temperature_artifact, comcode, limit, source_time_
         else:
             candidates = [r for r in history if latest_saved is None or r['_time'] > latest_saved]
         for r in candidates:
+            records = stop_prediction_rows(r)
+            if records:
+                n = save_predictions(conn, records)
+                total += n
+                LOG.info('%s %s 정지 %d행 저장: %s', company, r['_time'], n, records[0][-1])
+                continue
+            if num(r.get('io029')) is None:
+                LOG.warning('%s %s 건너뜀: 주파수 결측', company, r['_time'])
+                continue
             f, reason = build_features(r, history)
             if f is None:
                 LOG.warning('%s %s 건너뜀: %s', company, r['_time'], reason)
