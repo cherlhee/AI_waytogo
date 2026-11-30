@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "RESEARCH/MEGACOM/AAS/aas 파일변환.md",
+                "file": "HOMEPAGE/Menu.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "aas 파일변환"
+              "title": "Menu"
             }
           }
         ]
@@ -185,7 +185,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 731.5
+    "width": 932.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -202,7 +202,20 @@
   },
   "active": "02a8982a8d3f9010",
   "lastOpenFiles": [
-    "RESEARCH/MEGACOM/[2026년 지역특화 제조데이터 활성화 사업] AI 솔루션 실증 지원 완료보고서_메가콤_1126_1440-aas 추가-이철희수정2.hwp",
+    "HOMEPAGE/technology/radar.html",
+    "HOMEPAGE/technology/robot - 복사본 (2).html",
+    "HOMEPAGE/technology/robot - 복사본.html",
+    "HOMEPAGE/js/navbar.js",
+    "HOMEPAGE/js/index.html",
+    "HOMEPAGE/js",
+    "HOMEPAGE/새 폴더",
+    "HOMEPAGE/css/style-20261130.css",
+    "HOMEPAGE/css/style - 복사본.css",
+    "HOMEPAGE/technology/slam-20261130.html",
+    "HOMEPAGE/technology/slam - 복사본.html",
+    "HOMEPAGE/Font.md",
+    "HOMEPAGE/Folder structure.md",
+    "RESEARCH/MEGACOM/AAS/aas 파일변환.md",
     "RESEARCH/APFC/Relay.md",
     "RESEARCH/APFC/report.apfc.md",
     "RESEARCH/MEGACOM/UI/backfill_gui/readme,backfill.md",

@@ -1,4 +1,68 @@
 
+i like to use same headline menu in index.html at other pages
+
+I checked your uploaded index.html. Your navigation menu and its CSS are currently embedded directly inside the HTML file. 
+
+To use **exactly the same header menu on every webpage**, separate the navigation into two common files:
+
+- js/navbar.js — menu structure and links
+- css/style.css — menu design, colors and Pretendard font
+
+This way, you only need to modify one file when changing the navigation menu.
+
+## 1. Folder structure
+
+HOMEPAGE/
+│
+├── index.html
+├── company.html
+├── products.html
+├── research.html
+├── contact.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── navbar.js
+│
+├── images/
+│
+└── technology/
+    ├── ai.html
+    ├── slam.html
+    ├── radar.html
+    └── robot.html
+
+
+Let's continue developing the **jcradar corporate homepage**.
+
+Current website structure:
+
+```
+HOMEPAGE/
+│
+├── index.html
+├── company.html
+├── products.html
+├── research.html
+├── contact.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── navbar.js
+│
+├── images/
+│
+└── technology/
+    ├── ai.html
+    ├── radar.html
+    ├── slam.html
+    └── robot.html
+```
+
 
 
 ## 2. Create a dropdown navigation menu

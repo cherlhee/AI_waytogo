@@ -1,81 +1,93 @@
 
 
 /* =========================================
-   GLOBAL FONT
-========================================= */
+    global font - pretendar
+============================================= */
 
 * {
     box-sizing: border-box;
 }
 
-html {
+html, body {
     font-family: "Pretendard", sans-serif;
-}
-
-body {
-    margin: 0;
-    font-family: inherit;
     font-size: 16px;
     font-weight: 400;
-    background-color: white;
-    color: #111111;
+    margin: 0;
 }
 
 button, input, select, textarea {
     font-family: inherit;
 }
 
-/* =========================================
-   HEADINGS
-========================================= */
-
-h1 {
-    font-size: 48px;
-    font-weight: 600;
-}
-
-h2 {
-    font-size: 36px;
-    font-weight: 600;
-}
-
-h3 {
-    font-size: 24px;
-    font-weight: 500;
-}
-
-p {
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-a {
-    text-decoration: none;
-    color: #008cff;
-}
-
-
 
 /* =========================================
-   NAVIGATION TYPOGRAPHY
+   COMMON NAVIGATION MENU
 ========================================= */
 
+nav {
+    display: flex;
+    align-items: center;
+    background-color: #101820;
+    padding: 0 40px;
+}
+
+/* Company logo */
 
 .logo {
-    font-family: "Pretendard", sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -1px;
     color: white;
+    font-size: 24px;
+    font-weight: bold;
     margin-right: auto;
 }
 
+/* Navigation links */
+
 nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 20px 25px;
     font-size: 16px;
-    font-weight: 500;
 }
 
+nav a:hover {
+    background-color: #008cff;
+}
+
+/* Dropdown container */
+
+.dropdown {
+    position: relative;
+}
+
+/* Dropdown menu */
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background-color: #101820;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Dropdown links */
+
 .dropdown-content a {
-    font-size: 16px;
-    font-weight: 400;
+    padding: 15px 25px;
+}
+
+/* Show dropdown menu */
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* Page content */
+
+.page-content {
+    padding: 40px;
 }
