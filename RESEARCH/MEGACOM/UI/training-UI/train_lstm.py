@@ -79,9 +79,11 @@ def main():
             def on_epoch_end(self,epoch,logs=None):
                 logs=logs or {}; log(f'LOSS {h} {epoch+1} {logs["loss"]:.8f} {logs["val_loss"]:.8f}')
                 log(f'PROGRESS {min(99,int(5+94*(i+(epoch+1)/a.epochs)/len(hs)))}')
-        model.fit(windows(tr),(y[tr+h]-ym)/ys,validation_data=(windows(va),(y[va+h]-ym)/ys),epochs=a.epochs,batch_size=a.batch_size,shuffle=False,verbose=0,callbacks=[Reporter(),tf.keras.callbacks.EarlyStopping(monitor='val_loss',patience=10,restore_best_weights=True),tf.keras.callbacks.TerminateOnNaN()])
+        history=model.fit(windows(tr),(y[tr+h]-ym)/ys,validation_data=(windows(va),(y[va+h]-ym)/ys),epochs=a.epochs,batch_size=a.batch_size,shuffle=False,verbose=0,callbacks=[Reporter(),tf.keras.callbacks.EarlyStopping(monitor='val_loss',patience=10,restore_best_weights=True),tf.keras.callbacks.TerminateOnNaN()])
+        pd.DataFrame(history.history).rename_axis('epoch_index').to_csv(out/f'loss_full_{h}min.csv',encoding='utf-8-sig')
         actual=y[te+h]; pred=model.predict(windows(te),batch_size=a.batch_size,verbose=0).ravel()*ys+ym
         if not np.isfinite(pred).all(): raise ValueError(f'Nonfinite predictions for {h}min')
+        pd.DataFrame({'input_time':m.index[te],'target_time':m.index[te+h],'actual':actual,'predicted':pred}).to_csv(out/f'prediction_{h}min.csv',index=False,encoding='utf-8-sig')
         mae=float(mean_absolute_error(actual,pred)); rmse=float(np.sqrt(mean_squared_error(actual,pred))); r2=float(r2_score(actual,pred)) if np.ptp(actual)>0 else None
         baseline=float(mean_absolute_error(actual,y[te]))
         name=f'lstm_{h}min.keras'; model.save(out/name)

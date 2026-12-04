@@ -1,4 +1,4 @@
-import sys, codecs
+import sys, codecs, csv, json, shutil
 from pathlib import Path
 from datetime import datetime
 from PyQt5 import QtWidgets as W, QtCore as C, uic
@@ -13,6 +13,9 @@ class TrainingWindow(W.QMainWindow):
         super().__init__()
         uic.loadUi(str(ROOT/'training.ui'), self)
         self.process = None
+        self.model_dir = None
+        self.run_log = []
+        self.run_settings = {}
         self.loss, self.pred, self.results = {}, {}, {}
         self.dateStart.setDate(C.QDate.currentDate().addMonths(-3))
         self.dateEnd.setDate(C.QDate.currentDate())
@@ -35,6 +38,9 @@ class TrainingWindow(W.QMainWindow):
         self.cmbModel.currentIndexChanged.connect(self.setup)
         self.cmbHumidity.currentIndexChanged.connect(self.humidity)
         self.btnSaveLog.clicked.connect(self.save_log)
+        self.btnSaveResults.clicked.connect(self.save_results)
+        self.btnOpenFolder.clicked.connect(self.open_folder)
+        self.btnSaveResults.setEnabled(False); self.btnOpenFolder.setEnabled(False)
         self.btnLoadData.clicked.connect(self.check_data)
         self.cmbViewHorizon.currentIndexChanged.connect(self.refresh_view)
         self.setup(); self.humidity(); self.draw(); self.status('READY')
@@ -50,6 +56,8 @@ class TrainingWindow(W.QMainWindow):
         for w in (self.spinEpoch,self.spinBatch,self.spinSequence): w.setEnabled(not cf)
         for t in T: getattr(self,f'chk{t}').setEnabled(cf)
         self.loss.clear(); self.pred.clear(); self.results.clear()
+        self.model_dir = None
+        self.btnSaveResults.setEnabled(False); self.btnOpenFolder.setEnabled(False)
         self.refresh_view()
     def selected_horizon(self):
         return H[self.cmbViewHorizon.currentIndex()]
@@ -81,6 +89,38 @@ class TrainingWindow(W.QMainWindow):
         if p:
             try: Path(p).write_text(self.txtLog.toPlainText(),encoding='utf-8')
             except OSError as e: self.log(str(e))
+    def export_results(self, dest):
+        dest=Path(dest); dest.mkdir(parents=True,exist_ok=True)
+        def write_csv(name, header, rows):
+            with (dest/name).open('w',encoding='utf-8-sig',newline='') as f:
+                w=csv.writer(f); w.writerow(header); w.writerows(rows)
+        (dest/'training_log.txt').write_text('\n'.join(self.run_log),encoding='utf-8')
+        (dest/'training_settings.json').write_text(json.dumps(self.run_settings,ensure_ascii=False,indent=2),encoding='utf-8')
+        cf=self.run_settings.get('model')=='cf'
+        write_csv('performance.csv',['horizon_min','target_c']+(['precision','recall','f1'] if cf else ['mae','rmse','r2']),[(h,t,*v) for (h,t),v in sorted(self.results.items())])
+        graphs=dest/'graphs'; graphs.mkdir(exist_ok=True)
+        for h in sorted(set(self.loss)|set(self.pred)):
+            for kind,rows,labels in [('loss',self.loss.get(h,[]),('Train','Validation')),('prediction',self.pred.get(h,[]),('Actual','Predicted'))]:
+                if not rows: continue
+                if kind=='loss':
+                    write_csv(f'loss_{h}min.csv',['epoch','loss','val_loss'],rows); x,y,z=zip(*rows)
+                else:
+                    write_csv(f'prediction_display_{h}min.csv',['sample','actual','predicted'],[(i,*v) for i,v in enumerate(rows,1)]); y,z=zip(*rows); x=range(1,len(rows)+1)
+                fig=Figure(figsize=(9,4),tight_layout=True); ax=fig.add_subplot(111)
+                ax.plot(x,y,label=labels[0]); ax.plot(x,z,'--',label=labels[1]); ax.set_title(f'{h} min {kind}'); ax.set_xlabel('Epoch' if kind=='loss' else 'Displayed sample'); ax.set_ylabel('Loss' if kind=='loss' else 'Temperature (C)'); ax.legend(); ax.grid(alpha=.25)
+                fig.savefig(graphs/f'{kind}_{h}min.png',dpi=150)
+    def save_results(self):
+        if self.process or not self.model_dir: return
+        folder=W.QFileDialog.getExistingDirectory(self,'Select export folder',str(ROOT))
+        if not folder: return
+        try:
+            self.export_results(self.model_dir)
+            dest=Path(folder)/f"{self.model_dir.parent.parent.name}_{self.model_dir.parent.name}_{self.model_dir.name}"
+            shutil.copytree(self.model_dir,dest)
+            self.log(f'Exported: {dest}')
+        except Exception as e: W.QMessageBox.warning(self,'Save results',str(e))
+    def open_folder(self):
+        if self.model_dir: C.QUrl.fromLocalFile(str(self.model_dir)); __import__('PyQt5.QtGui',fromlist=['QDesktopServices']).QDesktopServices.openUrl(C.QUrl.fromLocalFile(str(self.model_dir)))
     def start(self):
         if self.process: return
         model=self.cmbModel.currentText().lower(); source='csv'
@@ -101,6 +141,7 @@ class TrainingWindow(W.QMainWindow):
             self.log('학습용 CSV 파일을 먼저 선택하세요.'); return
         args+=['--csv-path',str(csv_path.resolve())]
         self.setup(); self.cmbViewHorizon.setCurrentIndex(H.index(int(horizons[0]))); self.progressBar.setValue(0)
+        self.run_log=[]; self.run_settings={'model':model,'arguments':args[2:],'started':datetime.now().isoformat()}
         self.buffer=''; self.decoder=codecs.getincrementaldecoder('utf-8')(errors='replace'); self.stopped=False
         p=self.process=C.QProcess(self); p.setWorkingDirectory(str(ROOT)); p.setProcessChannelMode(C.QProcess.MergedChannels)
         env=C.QProcessEnvironment.systemEnvironment(); env.insert('PYTHONIOENCODING','utf-8'); p.setProcessEnvironment(env)
@@ -122,12 +163,14 @@ class TrainingWindow(W.QMainWindow):
             line,self.buffer=self.buffer.split('\n',1); self.parse(line.strip())
     def parse(self,line):
         if not line: return
-        self.log(line); a=line.split()
+        self.log(line); self.run_log.append(line); a=line.split()
+        if line.startswith('Model directory: '):
+            self.model_dir=Path(line.split(': ',1)[1]).resolve()
         try:
             if a[0]=='PROGRESS': self.progressBar.setValue(max(0,min(100,int(a[1]))))
             elif a[0]=='LOSS': self.loss.setdefault(int(a[1]),[]).append(tuple(map(float,a[2:5])))
             elif a[0]=='PRED':
-                d=self.pred.setdefault(int(a[1]),[]); d.append(tuple(map(float,a[2:4]))); del d[:-1000]
+                d=self.pred.setdefault(int(a[1]),[]); d.append(tuple(map(float,a[2:4])))
             elif a[0] in ('CF_RESULT','LSTM_RESULT'):
                 cf=a[0]=='CF_RESULT'; key=(int(a[1]),int(a[2]) if cf else None)
                 vals=a[3:6] if cf else a[2:5]
@@ -160,6 +203,11 @@ class TrainingWindow(W.QMainWindow):
         ok=code==0 and status==C.QProcess.NormalExit and not self.stopped
         if ok: self.progressBar.setValue(100)
         self.status('COMPLETED' if ok else 'STOPPED' if self.stopped else 'FAILED'); self.draw(); self.reset()
+        if self.model_dir and self.model_dir.is_dir():
+            self.run_settings['exit_code']=code; self.run_settings['completed']=ok
+            self.btnSaveResults.setEnabled(True); self.btnOpenFolder.setEnabled(True)
+            try: self.export_results(self.model_dir); self.log(f'Results saved: {self.model_dir}')
+            except Exception as e: self.log(f'[SAVE ERROR] {e}')
     def reset(self):
         self.timer.stop(); p=self.process; self.process=None
         if p: p.deleteLater()

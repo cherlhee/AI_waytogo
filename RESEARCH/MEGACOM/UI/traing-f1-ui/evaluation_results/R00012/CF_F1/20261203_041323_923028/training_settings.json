@@ -1,0 +1,26 @@
+{
+  "model": "cf point f1 evaluation",
+  "arguments": [
+    "--csv-path",
+    "C:\\__PROJECTed\\SLAM_SStech\\SLAM_KIT\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\traing-f1-ui\\dataset\\남양금속 11호기.csv",
+    "--model-path",
+    "C:/__PROJECTed/SLAM_SStech/SLAM_KIT/AI_waytogo/RESEARCH/MEGACOM/UI/traing-f1-ui/models/R00012/CF/20261203_040940_630888/cf_11_temperature_model.json",
+    "--device-id",
+    "R00012",
+    "--comcode",
+    "C00088",
+    "--start-date",
+    "2026-09-03",
+    "--end-date",
+    "2026-12-03",
+    "--horizons",
+    "10,30,60,120",
+    "--thresholds",
+    "80,85,90",
+    "--sample-minutes",
+    "5.0"
+  ],
+  "started": "2026-12-03T04:13:11.286944",
+  "exit_code": 0,
+  "completed": true
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime
 import numpy as np
 import pandas as pd
-from xgboost import XGBClassifier
+from scipy.optimize import minimize
 from sklearn.metrics import precision_recall_fscore_support
 
 ROOT = Path(__file__).resolve().parent
@@ -171,86 +171,66 @@ def prepare(df, features, mode):
     if 'io004' in m and 'io005' in m: m['voltage_avg']=m[['io004','io005']].mean(axis=1,skipna=False)
     return m.replace([np.inf,-np.inf],np.nan)
 
+
+NAMES=dict(zip(RAW+DERIVED,['oil_temp','load','power','flow_pressure','flow_temp','flow_rate','flow_humidity','current_u','current_v','current_w','voltage_uv','voltage_vw','temp_rate_5min','current_mean','voltage_mean_measured','current_unbalance_pct']))
+
+def weights_fit(A,y):
+    n=A.shape[1]; G=A.T@A/len(y); b=A.T@y/len(y)
+    r=minimize(lambda w: float(w@G@w-2*b@w),np.ones(n)/n,jac=lambda w:2*(G@w-b),bounds=[(0,1)]*n,constraints=[{'type':'eq','fun':lambda w:w.sum()-1,'jac':lambda w:np.ones(n)}],method='SLSQP',options={'ftol':1e-12,'maxiter':500})
+    if not r.success: raise RuntimeError(r.message)
+    w=np.maximum(r.x,0); return w/w.sum()
+
+def rules(X,y,fit,val,centers=None):
+    edges={}; rates={}; A=[]; B=[]; prior=float(y[fit].mean())
+    for name in X:
+        x=X[name].to_numpy(); e=np.unique(np.quantile(x[fit],np.arange(1,8)/8)); e=e[(e>x[fit].min()) & (e<=x[fit].max())]; idx=np.searchsorted(e,x,side='right'); k=len(e)+1
+        if centers is None:
+            counts=np.bincount(idx[fit],minlength=k); hits=np.bincount(idx[fit],weights=y[fit],minlength=k); r=(hits+20*prior)/(counts+20); score=r[idx]
+        else:
+            labels=np.clip(np.searchsorted(centers+1,y[fit],side='right'),0,len(centers)-1); hist=np.zeros((k,len(centers))); np.add.at(hist,(idx[fit],labels),1); base=np.bincount(labels,minlength=len(centers))/len(labels); r=(hist+20*base)/(hist.sum(axis=1,keepdims=True)+20); score=r[idx]@centers
+        edges[name]=[None,*e.tolist(),None]; rates[name]=r.tolist(); A.append(score[val]); B.append(score)
+    w=weights_fit(np.column_stack(A),y[val]); return {'features':list(X),'edges':edges,'rates':rates,'weights':dict(zip(X,w.tolist()))},np.column_stack(B)@w
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--comcode',default='C00088'); p.add_argument('--device-id',default='R00012')
-    p.add_argument('--source',choices=['csv','mysql'],default='csv'); p.add_argument('--csv-path')
-    p.add_argument('--csv-time-column'); p.add_argument('--csv-clock-column'); p.add_argument('--csv-device-value')
-    p.add_argument('--start-date',required=True); p.add_argument('--end-date',required=True)
-    p.add_argument('--features',default=','.join(RAW+DERIVED)); p.add_argument('--horizons',default='10,30,60,120')
-    p.add_argument('--thresholds',default='80,85,90'); p.add_argument('--humidity-mode',choices=['actual','mean','exclude'],default='mean')
+    for key,default in [('comcode','C00088'),('device-id','R00012'),('source','csv'),('features',','.join(RAW+DERIVED)),('horizons','10,30,60,120'),('thresholds','80,85,90'),('humidity-mode','actual')]: p.add_argument('--'+key,default=default)
+    for key in ['csv-path','start-date','end-date']: p.add_argument('--'+key,required=True)
+    for key in ['csv-time-column','csv-clock-column','csv-device-value']: p.add_argument('--'+key)
     p.add_argument('--learning-rate',type=float,default=.001); p.add_argument('--probability-threshold',type=float,default=.30)
-    a=p.parse_args(); features=list(dict.fromkeys(a.features.split(',')))
-    if a.humidity_mode=='exclude': features=[f for f in features if f!='io048']
-    if not features or set(features)-set(RAW+DERIVED): raise ValueError('Invalid features')
+    a=p.parse_args(); a.device_id=a.device_id.upper(); a.source='csv'; fs=list(dict.fromkeys(a.features.split(',')))
+    if a.humidity_mode in ('mean','exclude'):
+        fs=[f for f in fs if f!='io048']; log('Humidity excluded from CF rules for realtime compatibility (no fixed-value substitution in realtime).')
+    if not fs or set(fs)-set(NAMES): raise ValueError('Invalid features')
     hs=list(map(int,a.horizons.split(','))); ts=list(map(int,a.thresholds.split(',')))
-    if min(hs)<=0 or not 0<a.probability_threshold<1: raise ValueError('Invalid horizon or probability threshold')
-    log('PROGRESS 1'); m=prepare(load(a),features,a.humidity_mode)
-    log(f'Oil temperature MIN={m.io003.min():.2f}, MAX={m.io003.max():.2f}, MEAN={m.io003.mean():.2f}')
-    for t in ts:
-        log(f'Oil temperature >= {t}C: {int((m.io003>=t).sum()):,}/{int(m.io003.notna().sum()):,}')
-    cut=int(len(m)*.8)
-    if cut<max(hs)+10 or len(m)-cut<max(hs)+10: raise ValueError('Not enough time coverage for chronological split')
-    humidity=None
-    if 'io048' in features and a.humidity_mode=='mean':
-        humidity=float(m.io048.iloc[:cut].mean())
-        if not np.isfinite(humidity): raise ValueError('No valid training humidity')
-        m['io048']=humidity; log(f'Fixed humidity: {humidity:.4f}')
+    log('PROGRESS 1'); raw=load(a); raw['io003']=pd.to_numeric(raw.io003,errors='coerce'); truth=raw.sort_values('input_time').drop_duplicates('input_time',keep='last').set_index('input_time').io003.resample('1min').mean()
+    m=prepare(raw.copy(),fs,'exclude' if 'io048' not in fs else 'actual'); m=m.reindex(truth.index); m['temp_rise_5min']=(m.io003-truth.shift(5))/5
+    c=m[['io007','io008','io009']]; m['current_unbalance']=100*c.sub(c.mean(axis=1),axis=0).abs().max(axis=1)/c.mean(axis=1)
+    X=m[fs].rename(columns=NAMES); valid=np.isfinite(X).all(axis=1).to_numpy(); pos=np.arange(len(m)); models={}; temps={}; metrics=[]; centers=np.arange(-4.,116.,2.); done=0
     out=ROOT/'models'/a.device_id/'CF'/datetime.now().strftime('%Y%m%d_%H%M%S_%f'); out.mkdir(parents=True)
-    meta={'features':features,'device_id':a.device_id,'comcode':a.comcode,'humidity_mode':a.humidity_mode,'humidity_mean':humidity,'sampling':'1min','probability_threshold':a.probability_threshold,'split_time':str(m.index[cut]),'models':[],'complete':False}
-    X=m[features]; valid=X.notna().all(axis=1).to_numpy(); pos=np.arange(len(m)); done=0; total=len(hs)*len(ts)
-    log(f'One-minute rows: {len(m):,}; test starts {m.index[cut]}')
     for h in hs:
-        # Maximum over t+1 through t+h; require all future minutes to exist.
-        future=m.io003.shift(-1).iloc[::-1].rolling(h,min_periods=h).max().iloc[::-1]
+        ytemp=truth.shift(-h).to_numpy(); good=valid & np.isfinite(ytemp); ids=pos[good]
+        if len(ids)<100: log(f'[WARNING] {h}min insufficient data'); continue
+        cut1,cut2=ids[int(.7*len(ids))],ids[int(.85*len(ids))]; fit=good&(pos+h<cut1); val=good&(pos>=cut1)&(pos+h<cut2); test=good&(pos>=cut2)
+        if min(fit.sum(),val.sum(),test.sum())<20: log(f'[WARNING] {h}min insufficient split'); continue
+        model,pred=rules(X,ytemp,fit,val,centers); model.update(horizon_min=h,temperature_edges_c=np.arange(-5.,116.,2.).tolist(),temperature_centers_c=centers.tolist()); temps[f'{h}min']=model
+        pd.DataFrame({'input_time':m.index[test],'target_time':m.index[test]+pd.Timedelta(minutes=h),'actual':ytemp[test],'predicted':pred[test]}).to_csv(out/f'prediction_{h}min.csv',index=False,encoding='utf-8-sig')
+        err=pred[test]-ytemp[test]; log(f'{h}min temperature MAE={np.abs(err).mean():.4f} RMSE={np.sqrt(np.mean(err**2)):.4f}')
+        for i in np.flatnonzero(test)[::max(1,int(test.sum())//500)]: log(f'PRED {h} {ytemp[i]:.4f} {pred[i]:.4f}')
         for t in ts:
-            good=valid & future.notna().to_numpy()
-            train=good & (pos+h<cut); test=good & (pos>=cut)
-            y=(future>=t).astype(int)
-            yt=y[train]; yv=y[test]
-            n0,n1=int((yt==0).sum()),int((yt==1).sum())
-            v0,v1=int((yv==0).sum()),int((yv==1).sum())
-            record={'horizon':h,'threshold':t,'train_rows':n0+n1,'test_rows':v0+v1,'train_negative':n0,'train_positive':n1,'test_negative':v0,'test_positive':v1}
-            log(f'===== {h}min / {t}C =====')
-            log(f'Train samples: {n0+n1:,}; Class 0: {n0:,}; Class 1: {n1:,}')
-            log(f'Test samples: {v0+v1:,}; Class 0: {v0:,}; Class 1: {v1:,}')
-            if not n0 or not n1 or not test.any():
-                reason='no training samples' if not train.any() else 'single training class' if not n0 or not n1 else 'no test samples'
-                log(f'SKIP {h}min {t}C: {reason}')
-                record.update(status='SKIPPED',reason=reason)
-                log(f'CF_RESULT {h} {t} N/A N/A N/A')
-            else:
-                ratio=float(n0/n1)
-                model=XGBClassifier(n_estimators=300,max_depth=5,learning_rate=a.learning_rate,subsample=.8,colsample_bytree=.8,scale_pos_weight=ratio,random_state=42,n_jobs=4,eval_metric='logloss',tree_method='hist')
-                model.fit(X.loc[train],yt)
-                prob=model.predict_proba(X.loc[test])[:,1]; pred=(prob>=a.probability_threshold).astype(int)
-                tp=int(((yv==1)&(pred==1)).sum()); fp=int(((yv==0)&(pred==1)).sum())
-                tn=int(((yv==0)&(pred==0)).sum()); fn=int(((yv==1)&(pred==0)).sum())
-                precision,recall,f1,_=precision_recall_fscore_support(yv,pred,average='binary',zero_division=0)
-                name=f'cf_{h}min_{t}c.json'; model.save_model(out/name)
-                evaluated=bool(v0 and v1)
-                record.update(file=name,status='EVALUATED' if evaluated else 'UNVALIDATED',precision=float(precision) if evaluated else None,recall=float(recall) if evaluated else None,f1=float(f1) if evaluated else None,tp=tp,fp=fp,tn=tn,fn=fn)
-                log(f'Confusion matrix: TN={tn}, FP={fp}, FN={fn}, TP={tp}')
-                log(f'Always-positive baseline F1: {2*v1/(v0+2*v1):.4f}')
-                if evaluated:
-                    log(f'CF_RESULT {h} {t} {precision:.4f} {recall:.4f} {f1:.4f}')
-                else:
-                    log(f'[WARNING] {h}min {t}C: test contains only one class; performance not validated')
-                    log(f'CF_RESULT {h} {t} N/A N/A N/A')
-            meta['models'].append(record)
-            done+=1; log(f'PROGRESS {min(99,int(5+94*done/total))}')
-    meta['complete']=all('file' in r for r in meta['models'])
-    meta['evaluation_complete']=all(r['status']=='EVALUATED' for r in meta['models'])
-    meta['deployment_ready']=False
-    log(f"Summary: trained={sum('file' in r for r in meta['models'])}/{total}; evaluated={sum(r['status']=='EVALUATED' for r in meta['models'])}/{total}")
-    (out/'metadata.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
-    log(f'Model directory: {out}')
-    if not meta['complete']: log('[WARNING] Partial training completed; some models skipped.')
-    if not meta['evaluation_complete']: log('[WARNING] Evaluation incomplete; do not automatically deploy.')
-    if not any('file' in r for r in meta['models']): raise RuntimeError('No models trained; see metadata')
-    log('PROGRESS 100')
+            y=(ytemp>=t).astype(float); log(f'===== {h}min / {t}C ====='); log(f'Positive counts fit/validation/test: {int(y[fit].sum())}/{int(y[val].sum())}/{int(y[test].sum())}')
+            if len(np.unique(y[fit]))<2:
+                log(f'CF_RESULT {h} {t} N/A N/A N/A'); continue
+            model,score=rules(X,y,fit,val); threshold=a.probability_threshold
+            if len(np.unique(y[val]))==2:
+                def f1(q):
+                    z=score[val]>=q; v=y[val]; return 2*np.sum(z*v)/max(1,z.sum()+v.sum())
+                threshold=max(np.arange(.01,1,.01),key=f1)
+            model.update(horizon_min=h,target_c=t,prior=float(y[fit].mean()),threshold=float(threshold)); models[f'{h}min_{t}c']=model
+            pd.DataFrame({'input_time':m.index[test],'actual':y[test],'cf_score':score[test],'predicted':(score[test]>=threshold).astype(int)}).to_csv(out/f'cf_{h}min_{t}c_scores.csv',index=False,encoding='utf-8-sig')
+            z=score[test]>=threshold; v=y[test]; pr,re,f,_=precision_recall_fscore_support(v,z,average='binary',zero_division=0); evaluated=len(np.unique(v))==2 and len(np.unique(y[val]))==2
+            tn=int(((v==0)&~z).sum()); fp=int(((v==0)&z).sum()); log(f'TN={tn} FP={fp} threshold={threshold:.2f}'); metrics.append(dict(horizon=h,target=t,evaluated=evaluated,precision=float(pr),recall=float(re),f1=float(f),tn=tn,fp=fp)); log(f'CF_RESULT {h} {t} {pr:.4f} {re:.4f} {f:.4f}' if evaluated else f'CF_RESULT {h} {t} N/A N/A N/A')
+        done+=1; log(f'PROGRESS {min(99,int(99*done/len(hs)))}')
+    def save(name,obj): (out/name).write_text(json.dumps(obj,ensure_ascii=False,allow_nan=False),encoding='utf-8')
+    save('cf_11_model.json',dict(device=a.device_id,model_type='empirical_weighted_CF',feature_count=len(fs),models=models)); save('cf_11_temperature_model.json',dict(device_id=a.device_id,model_type='empirical_CF_temperature_bins',models=temps)); save('metadata.json',dict(deployment_ready=False,metrics=metrics,label='temperature_at_horizon',complete=len(models)==12 and len(temps)==4)); log(f'Model directory: {out}'); log('[WARNING] Review evaluation before deployment; no automatic deployment.'); log('PROGRESS 100')
 
-if __name__=='__main__':
-    try: main()
-    except Exception as exc:
-        log(f'[ERROR] {type(exc).__name__}: {exc}'); raise
+if __name__=='__main__': main()

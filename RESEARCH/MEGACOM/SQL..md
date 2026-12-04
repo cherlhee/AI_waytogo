@@ -1,6 +1,162 @@
 
 
 
+
+
+
+## 정지 상태 데이터만 조회하는 SQL
+
+```
+SELECT
+    device_id,
+    input_time,
+    oil_temp_current,
+    oil_temp_predicted,
+    prediction_horizon_min,
+    prediction_model,
+    prediction_result
+FROM ai_oiltemp
+WHERE device_id = 'R00048'
+  AND prediction_model = 'CF'
+  AND prediction_result LIKE '정지%'
+ORDER BY input_time DESC
+LIMIT 100;
+```
+
+
+
+
+## 2. 마지막 정상 운전 시각 확인
+
+```
+SELECT
+    input_time,
+    io007,
+    io008,
+    io009,
+    io029
+FROM ai_data
+WHERE deviceId = 'R00048'
+  AND io007 > 0
+  AND io008 > 0
+  AND io009 > 0
+  AND io029 >= 25
+ORDER BY input_time DESC
+LIMIT 1;
+```
+
+
+## R00048 정지 상태의 알람 발생 여부 확인 SQL
+
+`ai_alarm` 테이블에서 정지 알람이 실제로 기록되었는지 확인합니다.
+
+```
+SELECT
+    deviceId,
+    alarm_dt,
+    std_item,
+    grade,
+    alarm_cont,
+    remark,
+    alarm_send_yn
+FROM ai_alarm
+WHERE deviceId = 'R00048'
+  AND alarm_cont LIKE '%정지%'
+ORDER BY alarm_dt DESC
+LIMIT 100;
+```
+
+## 2. 오늘 발생한 정지 알람 횟수 확인
+
+```
+SELECT
+    deviceId,
+    COUNT(*) AS stop_alarm_count,
+    MIN(alarm_dt) AS first_alarm_time,
+    MAX(alarm_dt) AS last_alarm_time
+FROM ai_alarm
+WHERE deviceId = 'R00048'
+  AND alarm_cont LIKE '%정지%'
+  AND alarm_dt >= CURDATE()
+GROUP BY deviceId;
+```
+
+## 3. 현재 정지 상태와 마지막 정지 알람 동시 확인
+
+```
+SELECT
+    d.deviceId,
+    d.input_time,
+    d.io007 AS current_R,
+    d.io008 AS current_S,
+    d.io009 AS current_T,
+    d.io029 AS frequency,
+
+    CASE
+        WHEN d.io007 = 0
+          OR d.io008 = 0
+          OR d.io009 = 0
+          OR d.io029 < 25
+        THEN '정지'
+        WHEN d.io007 > 0
+         AND d.io008 > 0
+         AND d.io009 > 0
+         AND d.io029 >= 25
+        THEN '운전'
+        ELSE '판정불가'
+    END AS operation_status,
+
+    (
+        SELECT MAX(a.alarm_dt)
+        FROM ai_alarm a
+        WHERE a.deviceId = d.deviceId
+          AND a.comcode = d.comcode
+          AND a.alarm_cont LIKE '%정지%'
+    ) AS last_stop_alarm_time
+
+FROM ai_data d
+WHERE d.deviceId = 'R00048'
+ORDER BY d.input_time DESC
+LIMIT 1;
+```
+
+### 정상적인 프로그램 동작 기준
+
+|설비 상태|ai_analysis|ai_alarm 신규 기록|
+|---|---|---|
+|최초 정지|전체 알람값 7|1건 발생|
+|정지 유지|전체 알람값 7|발생 안 함|
+|60분 경과 후 정지 유지|전체 알람값 7|발생 안 함|
+|재가동|기존 분석 수행|기존 경고 판정|
+|재가동 후 다시 정지|전체 알람값 7|1건 발생|
+
+**정지 상태가 계속 유지된다면 정지 알람은 최초 1건만 기록되어야 합니다.**
+
+3번 SQL은 현재 상태와 마지막 정지 알람 시각을 확인하는 용도입니다. 해당 알람이 현재 정지 구간에서 발생했는지는 재가동 이력과 추가로 비교해야 합니다. 실제 DB 조회는 수행하지 않았습니다.
+
+
+SELECT
+    COUNT(*) AS total_count,
+
+    SUM(CASE
+        WHEN io007 = 0 OR io008 = 0 OR io009 = 0
+          OR io029 < 25
+        THEN 1 ELSE 0
+    END) AS stop_count,
+
+    SUM(CASE
+        WHEN io007 > 0 AND io008 > 0 AND io009 > 0
+         AND io029 >= 25
+        THEN 1 ELSE 0
+    END) AS running_count
+
+FROM ai_data
+
+WHERE deviceId = 'R00048'
+  AND input_time >= NOW() - INTERVAL 24 HOUR;
+
+
+
 `ai_data` 테이블에서 **R00048 호기의 2026년 11월 27일, 28일 전체 데이터**를 조회하는 SQL입니다.
 
 ```

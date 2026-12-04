@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "RESEARCH/MEGACOM/Isoaltion Forest/Isolation.Forest.md",
+                "file": "RESEARCH/MEGACOM/UI/UI...md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Isolation.Forest"
+              "title": "UI.."
             }
           }
         ]
@@ -185,7 +185,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 925.5
+    "width": 932.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -202,19 +202,35 @@
   },
   "active": "02a8982a8d3f9010",
   "lastOpenFiles": [
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/stopped_data.csv",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/statistics.csv",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/score_distribution.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/removed_data.csv",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/outlier_detection.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/isolation_outliers.csv",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/isolation_forest.joblib",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/cleaned_data.csv",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output/analyzed_data.csv",
+    "RESEARCH/MEGACOM/Algorithm/CODE/Isolation-Forest/남양금속 11호기_isolation_output",
     "RESEARCH/SLAM/rtabmap/RTABMAP.command.md",
-    "RESEARCH/MEGACOM/Isoaltion Forest/Isolation.Forest.md",
-    "RESEARCH/MEGACOM/Isoaltion Forest",
-    "RESEARCH/SLAM/rtabmap/readme-rtabmap.BAK",
-    "RESEARCH/SLAM/rtabmap/readme-rtabmap.$$$",
     "RESEARCH/SLAM/rtabmap/readme-rtabmap.hwp",
-    "RESEARCH/SLAM/rtabmap/note-gba-cctv@aiserver - 복사본.hwp",
     "RESEARCH/SLAM/rtabmap/note-gba-cctv@aiserver.hwp",
-    "HOMEPAGE/Menu.md",
     "RESEARCH/SLAM/rtabmap",
-    "HOMEPAGE/technology/radar.html",
-    "HOMEPAGE/technology/robot - 복사본 (2).html",
-    "HOMEPAGE/technology/robot - 복사본.html",
+    "RESEARCH/MEGACOM/Isoaltion Forest/Isolation.Forest.md",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/rf_importance_60min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/rf_importance_30min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/rf_importance_120min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/rf_importance_10min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/prediction_60min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/prediction_30min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/prediction_120min.png",
+    "RESEARCH/MEGACOM/Algorithm/CODE/random-forest/RF_OUTPUT/20261203_070237/prediction_10min.png",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/학습용 UI.md",
+    "RESEARCH/MEGACOM/SQL..md",
+    "RESEARCH/MEGACOM/UI/UI...md",
+    "RESEARCH/MEGACOM/UI/training_5sec_UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI/training-UI - 복사본/학습용 UI.md",
+    "HOMEPAGE/Menu.md",
     "HOMEPAGE/Font.md",
     "HOMEPAGE/Folder structure.md",
     "RESEARCH/MEGACOM/AAS/aas 파일변환.md",
