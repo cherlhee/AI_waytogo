@@ -1,0 +1,26 @@
+{
+  "model": "cf classification f1 evaluation",
+  "arguments": [
+    "--csv-path",
+    "C:\\__PROJECTed\\SLAM_SStech\\SLAM_KIT\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\traing-f1-ui\\dataset\\남양금속 11호기.csv",
+    "--model-path",
+    "C:/__PROJECTed/SLAM_SStech/SLAM_KIT/AI_waytogo/RESEARCH/MEGACOM/UI/traing-f1-ui/models/R00012/CF_CLASSIFICATION/20261203_042151_093657/cf_11_model.json",
+    "--device-id",
+    "R00012",
+    "--comcode",
+    "C00088",
+    "--start-date",
+    "2026-09-03",
+    "--end-date",
+    "2026-12-03",
+    "--horizons",
+    "10,30,60,120",
+    "--thresholds",
+    "80,85,90",
+    "--sample-minutes",
+    "5.0"
+  ],
+  "started": "2026-12-03T04:24:14.416641",
+  "exit_code": 0,
+  "completed": true
+}

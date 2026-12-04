@@ -1,0 +1,1 @@
+set root=C:\Users\User\anaconda3CALL %root%\condabin\conda.bat activate megacomcd \F F:\ai\MEGACOM\UI\megacom_guipython main.pypause
