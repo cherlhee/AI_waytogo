@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "RESEARCH/MEGACOM/Isoaltion Forest/Isolation.Forest.md",
+                "file": "RESEARCH/SLAM/ubuntu/ubuntu.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Isolation.Forest"
+              "title": "ubuntu"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 419.5
   },
   "right": {
     "id": "1556afcb48ca4375",
@@ -185,7 +185,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 925.5
+    "width": 774.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -202,19 +202,21 @@
   },
   "active": "02a8982a8d3f9010",
   "lastOpenFiles": [
-    "RESEARCH/SLAM/rtabmap/RTABMAP.command.md",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/유진제지 1호기 25_12_26_12.csv",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/유진제지 2호기 25_12_26_12.zip",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/유진제지 1호기 25_12_26_12.zip",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/신명하이텍 2호기 25_12_26_12.zip",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/신명하이텍 1호기 25_12_26_12.zip",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터.zip",
+    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터.zip.crdownload",
+    "RESEARCH/SLAM/논문 동상.pdf",
     "RESEARCH/MEGACOM/Isoaltion Forest/Isolation.Forest.md",
+    "RESEARCH/SLAM/ubuntu/ubuntu.md",
+    "RESEARCH/SLAM/ubuntu",
+    "RESEARCH/SLAM/rtabmap/RTABMAP.command.md",
     "RESEARCH/MEGACOM/Isoaltion Forest",
-    "RESEARCH/SLAM/rtabmap/readme-rtabmap.BAK",
-    "RESEARCH/SLAM/rtabmap/readme-rtabmap.$$$",
-    "RESEARCH/SLAM/rtabmap/readme-rtabmap.hwp",
-    "RESEARCH/SLAM/rtabmap/note-gba-cctv@aiserver - 복사본.hwp",
-    "RESEARCH/SLAM/rtabmap/note-gba-cctv@aiserver.hwp",
     "HOMEPAGE/Menu.md",
-    "RESEARCH/SLAM/rtabmap",
-    "HOMEPAGE/technology/radar.html",
-    "HOMEPAGE/technology/robot - 복사본 (2).html",
-    "HOMEPAGE/technology/robot - 복사본.html",
     "HOMEPAGE/Font.md",
     "HOMEPAGE/Folder structure.md",
     "RESEARCH/MEGACOM/AAS/aas 파일변환.md",
