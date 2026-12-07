@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf_classification.py", line 194, in <module>
+    if __name__=='__main__': main()
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf_classification.py", line 173, in main
+    df=prepare_data(raw,args.device_id,args.start_date,args.end_date,args.comcode)
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf_classification.py", line 57, in prepare_data
+    raise ValueError(f'Shifted CSV rows detected: {shifted.sum()}; repair source before training')
+ValueError: Shifted CSV rows detected: 454371; repair source before training

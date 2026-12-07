@@ -728,7 +728,7 @@ def analyze(cursor, current, previous, device_id):
             "standard": standard,
             "standard_to_save": standard_to_save,
             "score": score,
-            "alarm": (7 if name == "전류평균" and stopped
+            "alarm": (7 if stopped
                       else 0 if name in excluded else set_alarm(score)),
             "alarm_excluded": excluded.get(name, [])
         }
@@ -791,7 +791,8 @@ def save_analysis(cursor, conn, current, results, device_id):
         device_id,
         input_time,
         frequency,
-        None if frequency is None else (7 if frequency < 25 else 0)
+        7 if any(to_float(current.get(c)) == 0 for c in ("io007", "io008", "io009"))
+        else (None if frequency is None else (7 if frequency < 25 else 0))
     ]
 
     # 8개 항목의 현재값, 점수, 알람 및 지정된 기준값만 저장
@@ -886,14 +887,14 @@ def get_alarm_cooldown(cursor):
 
 
 def save_alarm(cursor, current, results, device_id):
-    """경고(9) 및 정지(7)를 동일 업체/호기/항목별 제한시간에 따라 저장한다."""
+    """경고(9)는 제한시간 적용, 정지(7)는 재가동 전까지 1회만 저장한다."""
     excluded = alarm_exclusions(current)
     alarm_dt = str(current["input_time"])[:19]
     alarm_count = 0
     if not any(r["alarm"] == 7 or (r["alarm"] == 9 and name not in excluded)
                for name, r in results.items()):
         return 0
-    cooldown_min = get_alarm_cooldown(cursor)
+    cooldown_min = None
 
     for name, result in results.items():
         is_stop = name == "전류평균" and result["alarm"] == 7
@@ -902,25 +903,53 @@ def save_alarm(cursor, current, results, device_id):
 
         std_item = ALARM_ITEM_NAMES.get(name, name)
 
-        # 동일 업체/호기/항목의 마지막 알람 발생 시각만 조회
-        cursor.execute(
-            """SELECT alarm_dt FROM ai_alarm
-               WHERE comcode=%s AND deviceId=%s AND std_item=%s
-               ORDER BY alarm_dt DESC LIMIT 1""",
-            (COM_CODE, device_id, std_item),
-        )
-        alarm_row = cursor.fetchone()
-        if alarm_row:
-            elapsed = (parse_time(alarm_dt) - parse_time(alarm_row[0])).total_seconds() / 60
-            if elapsed < cooldown_min:
-                print(f"[알람 제한] {device_id} {std_item}: "
-                      f"경과={elapsed:.2f}분 / 제한={cooldown_min:g}분")
-                continue
+        if is_stop:
+            # 마지막 정지 알람 이후 실제 재가동 기록이 있어야 다시 정지 알람을 허용한다.
+            cursor.execute(
+                """SELECT alarm_dt FROM ai_alarm
+                   WHERE comcode=%s AND deviceId=%s AND std_item=%s
+                     AND alarm_cont LIKE %s AND alarm_dt <= %s
+                   ORDER BY alarm_dt DESC LIMIT 1""",
+                (COM_CODE, device_id, std_item, "정지:%", alarm_dt),
+            )
+            last_stop = cursor.fetchone()
+            if last_stop:
+                cursor.execute(
+                    """SELECT 1 FROM ai_data
+                       WHERE comcode=%s AND deviceId=%s
+                         AND input_time > %s AND input_time < %s
+                         AND io007 > 0 AND io008 > 0 AND io009 > 0
+                         AND io029 >= 25 LIMIT 1""",
+                    (COM_CODE, device_id, last_stop[0], alarm_dt),
+                )
+                if not cursor.fetchone():
+                    print(f"[정지 유지] {device_id}: 재가동 전 정지 알람 중복 차단")
+                    continue
+        else:
+            if cooldown_min is None:
+                cooldown_min = get_alarm_cooldown(cursor)
+            # 동일 업체/호기/항목의 마지막 알람 발생 시각만 조회
+            cursor.execute(
+                """SELECT alarm_dt FROM ai_alarm
+                   WHERE comcode=%s AND deviceId=%s AND std_item=%s
+                   ORDER BY alarm_dt DESC LIMIT 1""",
+                (COM_CODE, device_id, std_item),
+            )
+            alarm_row = cursor.fetchone()
+            if alarm_row:
+                elapsed = (parse_time(alarm_dt) - parse_time(alarm_row[0])).total_seconds() / 60
+                if elapsed < cooldown_min:
+                    print(f"[알람 제한] {device_id} {std_item}: "
+                          f"경과={elapsed:.2f}분 / 제한={cooldown_min:g}분")
+                    continue
 
         value = result["value"]
         standard = result["standard"]
         grade = result["score"]
-        alarm_cont = f"{std_item} 경고: 현재값={value}, 기준값={standard}"
+        
+        #alarm_cont = f"{std_item} 경고: 현재값={value}, 기준값={standard}"
+        alarm_cont = f"{std_item} 경고: 현재값={value:.2f}, 기준값={standard:.2f}"
+
         remark = "룰베이스 분석 경고"
         if is_stop:
             frequency = to_float(current.get("io029"))

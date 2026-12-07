@@ -828,6 +828,7 @@ def run(cursor, conn, last_input_time=None):
 
     print("\n" + "=" * 65)
 
+    print("룰베이스: ")
     print("측정시각:", input_time)
 
     print("=" * 65)

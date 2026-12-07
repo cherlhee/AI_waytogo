@@ -1,0 +1,102 @@
+Selected features: ['oil_temp', 'load', 'power', 'current_u', 'current_v', 'current_w', 'voltage_uv', 'voltage_vw', 'temp_rate_5min', 'current_mean', 'current_unbalance_pct', 'voltage_mean_measured']
+Excluded features: ['flow_pressure', 'flow_rate', 'flow_temp']
+
+CF MODEL: 10 min / 80 C
+Training: 1,528 Positive=0
+Validation: 0 Positive=0
+Test: 2,393 Positive=525
+[SKIP] Insufficient data or one training class
+F1_RESULT 10 80 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 8
+
+CF MODEL: 10 min / 85 C
+Training: 1,528 Positive=0
+Validation: 0 Positive=0
+Test: 2,393 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 10 85 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 16
+
+CF MODEL: 10 min / 90 C
+Training: 1,528 Positive=0
+Validation: 0 Positive=0
+Test: 2,393 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 10 90 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 25
+
+CF MODEL: 30 min / 80 C
+Training: 1,524 Positive=0
+Validation: 0 Positive=0
+Test: 2,381 Positive=754
+[SKIP] Insufficient data or one training class
+F1_RESULT 30 80 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 33
+
+CF MODEL: 30 min / 85 C
+Training: 1,524 Positive=0
+Validation: 0 Positive=0
+Test: 2,381 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 30 85 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 41
+
+CF MODEL: 30 min / 90 C
+Training: 1,524 Positive=0
+Validation: 0 Positive=0
+Test: 2,381 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 30 90 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 50
+
+CF MODEL: 60 min / 80 C
+Training: 1,518 Positive=0
+Validation: 0 Positive=0
+Test: 2,363 Positive=985
+[SKIP] Insufficient data or one training class
+F1_RESULT 60 80 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 58
+
+CF MODEL: 60 min / 85 C
+Training: 1,518 Positive=0
+Validation: 0 Positive=0
+Test: 2,363 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 60 85 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 66
+
+CF MODEL: 60 min / 90 C
+Training: 1,518 Positive=0
+Validation: 0 Positive=0
+Test: 2,363 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 60 90 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 75
+
+CF MODEL: 120 min / 80 C
+Training: 1,506 Positive=0
+Validation: 0 Positive=0
+Test: 2,327 Positive=1,307
+[SKIP] Insufficient data or one training class
+F1_RESULT 120 80 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 83
+
+CF MODEL: 120 min / 85 C
+Training: 1,506 Positive=0
+Validation: 0 Positive=0
+Test: 2,327 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 120 85 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 91
+
+CF MODEL: 120 min / 90 C
+Training: 1,506 Positive=0
+Validation: 0 Positive=0
+Test: 2,327 Positive=0
+[SKIP] Insufficient data or one training class
+F1_RESULT 120 90 N/A N/A N/A N/A N/A N/A N/A
+PROGRESS 100
+Model directory: D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\models\P0179\P00078\CF_CLASSIFICATION\20261206_111108_926474
+Trained models: 0/12
+Saved: models\P0179\P00078\CF_CLASSIFICATION\20261206_111108_926474
+PROGRESS 100

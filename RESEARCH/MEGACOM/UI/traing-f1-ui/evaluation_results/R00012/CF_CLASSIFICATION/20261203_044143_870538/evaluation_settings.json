@@ -1,0 +1,13 @@
+{
+  "csv_path": "C:\\__PROJECTed\\SLAM_SStech\\SLAM_KIT\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\traing-f1-ui\\dataset\\남양금속 11호기.csv",
+  "model_path": "C:/__PROJECTed/SLAM_SStech/SLAM_KIT/AI_waytogo/RESEARCH/MEGACOM/UI/traing-f1-ui/models/R00012/CF_CLASSIFICATION/20261203_043504_076940/cf_11_model.json",
+  "device_id": "R00012",
+  "start_date": "2025-12-17",
+  "end_date": "2026-09-07",
+  "comcode": "C00088",
+  "csv_device_value": null,
+  "sample_minutes": 5.0,
+  "horizons": "10,30,60,120",
+  "thresholds": "80,85,90",
+  "evaluation_scope": "test15"
+}

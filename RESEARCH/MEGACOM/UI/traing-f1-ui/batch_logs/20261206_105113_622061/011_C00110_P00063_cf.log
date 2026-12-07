@@ -1,0 +1,29 @@
+Humidity excluded from CF rules for realtime compatibility (no fixed-value substitution in realtime).
+PROGRESS 1
+Encoding failed: utf-8-sig
+CSV encoding: cp949
+CSV header: 1
+CSV rows: 295,740
+CSV columns: 42
+CSV column names: ['custcd', 'gatewaycd', '_time', 'io001', 'io002', 'io003', 'io004', 'io005', 'io006', 'io007', 'io008', 'io009', 'io010', 'io011', 'io012', 'io013', 'io014', 'io015', 'io016', 'io017', 'io018', 'io019', 'io020', 'io021', 'io022', 'io023', 'io024', 'io025', 'io026', 'io027', 'io028', 'io029', 'io030', 'io031', 'io032', 'io033', 'io034', 'io035', 'io036', 'io037', 'io038', 'io039']
+CSV first rows: comcode deviceid           input_time  io001
+ C00110   P00063 2025-12-05T02:16:00Z     71
+ C00110   P00063 2025-12-05T02:17:00Z     68
+ C00110   P00063 2025-12-05T02:18:00Z     67
+ C00110   P00063 2025-12-05T02:20:00Z     70
+ C00110   P00063 2025-12-05T02:21:00Z     70
+Timezone: UTC/offset timestamps converted to Asia/Seoul
+CSV device IDs: ['P00063']
+Converted columns: ['comcode', 'deviceid', 'input_time', 'io001', 'io002', 'io003', 'io004', 'io005', 'io006', 'io007', 'io008', 'io009', 'io010', 'io011', 'io012', 'io013', 'io014', 'io015', 'io016', 'io017', 'io018', 'io019', 'io020', 'io021', 'io022', 'io023', 'io024', 'io025', 'io026', 'io027', 'io028', 'io029', 'io030', 'io031', 'io032', 'io033', 'io034', 'io035', 'io036', 'io037', 'io038', 'io039']
+Invalid timestamps: 0
+CSV/data time range: 2025-12-05 11:16:00 ~ 2026-12-04 08:59:00
+Raw rows: 295,740
+Excluded unavailable features: ['io044', 'io045', 'io046']
+Traceback (most recent call last):
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 255, in <module>
+    if __name__=='__main__': main()
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 220, in main
+    m=prepare(raw.copy(),fs,'exclude' if 'io048' not in fs else 'actual'); m=m.reindex(truth.index); m['temp_rise_5min']=(m.io003-truth.shift(5))/5
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 172, in prepare
+    if df.empty: raise ValueError('No running data after current filter')
+ValueError: No running data after current filter

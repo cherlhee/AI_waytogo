@@ -1,0 +1,30 @@
+{
+  "training_csv_sha256": "434c86215e2c72463736e0aed9ed2e7249e757ca9a40f9f576445067753c6dab",
+  "training_start_date": "2025-12-01",
+  "training_end_date": "2026-12-04",
+  "training_comcode": "P0179",
+  "test_start": "2026-10-10 04:10:00",
+  "grid_rows": 105984,
+  "device": "P00078",
+  "model_type": "empirical_weighted_CF",
+  "label_type": "future_window_max",
+  "sampling_min": 5,
+  "features": [
+    "oil_temp",
+    "load",
+    "power",
+    "current_u",
+    "current_v",
+    "current_w",
+    "voltage_uv",
+    "voltage_vw",
+    "temp_rate_5min",
+    "current_mean",
+    "current_unbalance_pct",
+    "voltage_mean_measured"
+  ],
+  "feature_count": 12,
+  "split": "70:15:15",
+  "complete": false,
+  "models": {}
+}

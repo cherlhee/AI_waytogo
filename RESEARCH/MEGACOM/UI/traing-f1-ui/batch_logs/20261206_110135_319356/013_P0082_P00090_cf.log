@@ -1,0 +1,26 @@
+Humidity excluded from CF rules for realtime compatibility (no fixed-value substitution in realtime).
+PROGRESS 1
+Encoding failed: utf-8-sig
+CSV encoding: cp949
+CSV header: 1
+CSV rows: 454,371
+CSV columns: 44
+CSV column names: ['custcd', 'gatewaycd', '_time', 'io001', 'io002', 'io003', 'io004', 'io005', 'io006', 'io007', 'io008', 'io009', 'io010', 'io011', 'io012', 'io013', 'io014', 'io015', 'io016', 'io017', 'io018', 'io019', 'io020', 'io021', 'io022', 'io023', 'io024', 'io025', 'io026', 'io027', 'io028', 'io029', 'io030', 'io031', 'io032', 'io033', 'io034', 'io035', 'io036', 'io037', 'io038', 'io039', 'unnamed: 42', 'unnamed: 43']
+CSV first rows: comcode deviceid           input_time  io001
+  P0082   P00090 2025-12-01T00:00:00Z P00090
+  P0082   P00090 2025-12-01T00:01:00Z P00090
+  P0082   P00090 2025-12-01T00:02:00Z P00090
+  P0082   P00090 2025-12-01T00:03:00Z P00090
+  P0082   P00090 2025-12-01T00:04:00Z P00090
+Timezone: UTC/offset timestamps converted to Asia/Seoul
+CSV device IDs: ['P00090']
+Traceback (most recent call last):
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 255, in <module>
+    if __name__=='__main__': main()
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 212, in main
+    log('PROGRESS 1'); raw=load(a)
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 141, in load
+    df = normalize_csv(df, a)
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf.py", line 96, in normalize_csv
+    raise ValueError('Shifted CSV fields detected: device ID in io001; correct source CSV')
+ValueError: Shifted CSV fields detected: device ID in io001; correct source CSV

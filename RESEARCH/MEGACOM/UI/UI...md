@@ -1,5 +1,20 @@
 
 
+
+
+## 1. XGBoost 설치
+
+Anaconda Prompt를 실행하고 다음 명령어를 입력하세요.
+
+```
+conda activate megacom
+```
+
+```
+python -m pip install xgboost
+```
+
+
 글자체; pretended font;
 
 

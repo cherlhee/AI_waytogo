@@ -35,7 +35,7 @@ def get_latest(conn, comcode, device_id):
             comcode,
             deviceId,
             input_time,
-            io003
+            io003, io007, io008, io009, io029
         FROM ai_data
         WHERE comcode = %s
           AND deviceId = %s
@@ -60,6 +60,27 @@ def get_latest(conn, comcode, device_id):
 
     finally:
         cur.close()
+
+
+def stop_reason(latest):
+    def number(key):
+        try:
+            value = float(latest.get(key))
+            return value if np.isfinite(value) else None
+        except (TypeError, ValueError):
+            return None
+    currents = [number(k) for k in ("io007", "io008", "io009")]
+    frequency = number("io029")
+    reasons = []
+    if any(v == 0 for v in currents):
+        reasons.append("전류값0")
+    if frequency is not None and frequency < 25:
+        reasons.append("주파수25미만")
+    if reasons:
+        return "정지:" + ",".join(reasons)
+    if frequency is None or any(v is None or v < 0 for v in currents):
+        return "판정불가:전류/주파수 이상"
+    return None
 
 
 def get_history(conn, latest):
@@ -147,7 +168,7 @@ def check_schema(conn):
                 "prediction_horizon_min", "prediction_target_time",
                 "oil_temp_current", "oil_temp_actual", "prediction_error",
                 "lstm_prediction", "lstm_anomaly_score", "feature_importance",
-                "feature_contributions", "model_version", "created_at"}
+                "feature_contributions", "model_version", "created_at", "prediction_result"}
     missing = required - cols
     if not device_col or missing:
         raise ValueError(f"ai_lstm_r 스키마 확인 필요: device={device_col}, 누락={sorted(missing)}")
@@ -163,11 +184,12 @@ def write_results(conn, latest, outputs, importances, contributions, version, de
         (comcode, `{device_col}`, input_time, current_datetime,
          prediction_horizon_min, prediction_target_time,
          oil_temp_current, lstm_prediction, lstm_anomaly_score,
-         feature_importance, feature_contributions, model_version, created_at)
-        VALUES (%s,%s,%s,NOW(3),%s,%s,%s,%s,NULL,%s,%s,%s,NOW(3))
+         feature_importance, feature_contributions, model_version, created_at, prediction_result)
+        VALUES (%s,%s,%s,NOW(3),%s,%s,%s,%s,NULL,%s,%s,%s,NOW(3),NULL)
         ON DUPLICATE KEY UPDATE
             oil_temp_current=VALUES(oil_temp_current),
             lstm_prediction=VALUES(lstm_prediction),
+            prediction_result=NULL,
             feature_importance=VALUES(feature_importance),
             feature_contributions=COALESCE(VALUES(feature_contributions), feature_contributions),
             current_datetime=NOW(3)
@@ -193,6 +215,35 @@ def write_results(conn, latest, outputs, importances, contributions, version, de
         cur.close()
 
 
+def write_stopped(conn, latest, reason, version, device_col):
+    sql = f"""
+        INSERT INTO ai_lstm_r
+        (comcode, `{device_col}`, input_time, current_datetime,
+         prediction_horizon_min, prediction_target_time, oil_temp_current,
+         lstm_prediction, lstm_anomaly_score, feature_importance,
+         feature_contributions, model_version, created_at, prediction_result)
+        VALUES (%s,%s,%s,NOW(3),%s,%s,%s,NULL,NULL,NULL,NULL,%s,NOW(3),%s)
+        ON DUPLICATE KEY UPDATE
+            current_datetime=NOW(3), oil_temp_current=VALUES(oil_temp_current),
+            lstm_prediction=NULL, lstm_anomaly_score=NULL,
+            feature_importance=NULL, feature_contributions=NULL,
+            prediction_error=NULL, prediction_result=VALUES(prediction_result)
+    """
+    cur = conn.cursor()
+    try:
+        for horizon in HORIZONS:
+            cur.execute(sql, (latest["comcode"], latest["device_id"],
+                              latest["input_time"], horizon,
+                              latest["input_time"] + timedelta(minutes=horizon),
+                              latest["oil_temp_current"], version, reason))
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+
+
 def update_actuals(conn, comcode, device_id, device_col, latest_time, tolerance_seconds=5, batch=500):
     """센서 기준시각이 목표시각+허용오차에 도달한 건만 보정.
 
@@ -209,6 +260,7 @@ def update_actuals(conn, comcode, device_id, device_col, latest_time, tolerance_
             FROM ai_lstm_r
             WHERE comcode=%s AND `{device_col}`=%s
               AND oil_temp_actual IS NULL
+              AND lstm_prediction IS NOT NULL
               AND prediction_target_time <= %s
             ORDER BY prediction_target_time ASC LIMIT %s
         """, (comcode, device_id, cutoff, batch))
@@ -265,6 +317,7 @@ def log_metrics(conn, comcode, device_id, device_col):
             FROM ai_lstm_r
             WHERE comcode=%s AND `{device_col}`=%s
               AND prediction_error IS NOT NULL
+              AND lstm_prediction IS NOT NULL
             GROUP BY prediction_horizon_min ORDER BY prediction_horizon_min
         """, (comcode, device_id))
         for horizon, n, mae, rmse in cur.fetchall():
@@ -328,8 +381,17 @@ def main():
                     LOG.exception("과거 예측 실제온도 보정 실패 (새 예측은 계속 시도)")
                     conn.rollback()
 
+            reason = stop_reason(latest) if latest is not None else None
             if latest is None:
                 LOG.warning("ai_data에 해당 업체/설비의 데이터가 없습니다")
+            elif latest["input_time"] != last_success and reason is not None:
+                if reason.startswith("정지:"):
+                    write_stopped(conn, latest, reason, meta["version"], schema_device_col)
+                    LOG.info("%s %s %s: LSTM 예측 생략, 정지 %d행 저장",
+                             args.device_id, latest["input_time"], reason, len(HORIZONS))
+                else:
+                    LOG.warning("%s %s: LSTM 예측 생략", args.device_id, reason)
+                last_success = latest["input_time"]
             elif latest["input_time"] != last_success:
                 history = get_history(conn, latest)
                 if history.empty:

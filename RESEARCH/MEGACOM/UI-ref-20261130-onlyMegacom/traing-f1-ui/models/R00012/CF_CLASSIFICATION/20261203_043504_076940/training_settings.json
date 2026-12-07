@@ -1,0 +1,26 @@
+{
+  "model": "cf classification training",
+  "arguments": [
+    "--csv-path",
+    "C:\\__PROJECTed\\SLAM_SStech\\SLAM_KIT\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\traing-f1-ui\\dataset\\남양금속 11호기.csv",
+    "--device-id",
+    "R00012",
+    "--comcode",
+    "C00088",
+    "--start-date",
+    "2025-12-17",
+    "--end-date",
+    "2026-09-07",
+    "--features",
+    "io003,temp_rise_5min,io028,io010,io044,io045,io046,io048,io007,io008,io009,io004,io005,current_avg,voltage_avg,current_unbalance",
+    "--horizons",
+    "10,30,60,120",
+    "--thresholds",
+    "80,85,90",
+    "--humidity-mode",
+    "mean"
+  ],
+  "started": "2026-12-03T04:34:37.396876",
+  "exit_code": 0,
+  "completed": true
+}

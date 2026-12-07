@@ -1,0 +1,30 @@
+{
+  "model": "cf",
+  "arguments": [
+    "--comcode",
+    "C00088",
+    "--device-id",
+    "R00012",
+    "--source",
+    "csv",
+    "--start-date",
+    "2026-09-02",
+    "--end-date",
+    "2026-12-02",
+    "--features",
+    "io003,temp_rise_5min,io028,io010,io044,io045,io046,io048,io007,io008,io009,io004,io005,current_avg,voltage_avg,current_unbalance",
+    "--horizons",
+    "10,30,60,120",
+    "--humidity-mode",
+    "mean",
+    "--learning-rate",
+    "0.001",
+    "--thresholds",
+    "80,85,90",
+    "--csv-path",
+    "C:\\__PROJECTed\\SLAM_SStech\\SLAM_KIT\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\training-UI\\dataset\\남양금속 11호기.csv"
+  ],
+  "started": "2026-12-02T20:40:17.304269",
+  "exit_code": 0,
+  "completed": true
+}

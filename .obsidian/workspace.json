@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "RESEARCH/SLAM/ubuntu/ubuntu.md",
+                "file": "RESEARCH/MEGACOM/for 20COMPANIES/TRAINING/20개업체, 데이터 구조분석.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ubuntu"
+              "title": "20개업체, 데이터 구조분석"
             }
           }
         ]
@@ -185,7 +185,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 774.5
+    "width": 783.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -202,28 +202,52 @@
   },
   "active": "02a8982a8d3f9010",
   "lastOpenFiles": [
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/유진제지 1호기 25_12_26_12.csv",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/유진제지 2호기 25_12_26_12.zip",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/유진제지 1호기 25_12_26_12.zip",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/신명하이텍 2호기 25_12_26_12.zip",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터/신명하이텍 1호기 25_12_26_12.zip",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터.zip",
-    "RESEARCH/MEGACOM/메가콤 다른 업체 설비 과거 데이터.zip.crdownload",
-    "RESEARCH/SLAM/논문 동상.pdf",
-    "RESEARCH/MEGACOM/Isoaltion Forest/Isolation.Forest.md",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076/CF_CLASSIFICATION/20261206_123941_512832/training_log.txt",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076/CF_CLASSIFICATION/20261206_123941_512832/ui_results.json",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076/CF_CLASSIFICATION/20261206_123941_512832/cf_classification_metrics.csv",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076/CF_CLASSIFICATION/20261206_123941_512832/cf_11_model.json",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076/CF_CLASSIFICATION/20261206_123941_512832",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076/CF_CLASSIFICATION",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00076",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/batch_logs/20261206_123526_064134/020_P0179_P00076_classification.log",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00078/CF_CLASSIFICATION/20261206_123926_034943/training_log.txt",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00078/CF_CLASSIFICATION/20261206_123926_034943/ui_results.json",
+    "RESEARCH/MEGACOM/UI/traing-f1-ui/models/P0179/P00078/CF_CLASSIFICATION/20261206_123926_034943/cf_classification_metrics.csv",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/CF/20261202_204042_329612/R00012_CF_20261202_204042_329612/graphs/prediction_60min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/CF/20261202_204042_329612/R00012_CF_20261202_204042_329612/graphs/prediction_30min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/CF/20261202_204042_329612/R00012_CF_20261202_204042_329612/graphs/prediction_120min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/CF/20261202_204042_329612/R00012_CF_20261202_204042_329612/graphs/prediction_10min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/LSTM/20261203_065222_426556/graphs/prediction_60min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/LSTM/20261203_065222_426556/graphs/prediction_30min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/LSTM/20261203_065222_426556/graphs/prediction_120min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/LSTM/20261203_065222_426556/graphs/prediction_10min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/LSTM/20261203_065222_426556/graphs/loss_60min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/models/R00012/LSTM/20261203_065222_426556/graphs/loss_30min.png",
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training-UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/for 20COMPANIES/Untitled.canvas",
+    "RESEARCH/MEGACOM/for 20COMPANIES/TRAINING/20개업체, 데이터 구조분석.md",
     "RESEARCH/SLAM/ubuntu/ubuntu.md",
-    "RESEARCH/SLAM/ubuntu",
-    "RESEARCH/SLAM/rtabmap/RTABMAP.command.md",
-    "RESEARCH/MEGACOM/Isoaltion Forest",
-    "HOMEPAGE/Menu.md",
-    "HOMEPAGE/Font.md",
-    "HOMEPAGE/Folder structure.md",
-    "RESEARCH/MEGACOM/AAS/aas 파일변환.md",
-    "RESEARCH/APFC/Relay.md",
-    "RESEARCH/APFC/report.apfc.md",
-    "RESEARCH/MEGACOM/UI/backfill_gui/readme,backfill.md",
-    "RESEARCH/MEGACOM/Rule/Tables;.md",
-    "RESEARCH/MEGACOM/Rule/rule테이블 수정.md"
+    "RESEARCH/MEGACOM/UI/ref_training_UI/training_5sec_UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/MEGACOM_PyQt_Designer_GUI/megacom_gui/README.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/training_5sec_UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/training-UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/traing-f1-ui/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/megacom_gui/README.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/megacom_gui/readme.gui.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/backfill_gui/readme,backfill.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130-onlyMegacom/UI...md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/MEGACOM_PyQt_Designer_GUI/megacom_gui/README.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/training_5sec_UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/training-UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/traing-f1-ui/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/megacom_gui/README.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/megacom_gui/readme.gui.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/backfill_gui/readme,backfill.md",
+    "RESEARCH/MEGACOM/UI-ref-20261130/UI...md",
+    "RESEARCH/MEGACOM/UI - 복사본/training_5sec_UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI - 복사본/training-UI/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI - 복사본/traing-f1-ui/학습용 UI.md",
+    "RESEARCH/MEGACOM/UI - 복사본/MEGACOM_PyQt_Designer_GUI/megacom_gui/README.md",
+    "RESEARCH/MEGACOM/UI - 복사본/megacom_gui/README.md"
   ]
 }

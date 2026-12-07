@@ -1,0 +1,10 @@
+Selected features: []
+Excluded features: ['current_mean', 'current_u', 'current_unbalance_pct', 'current_v', 'current_w', 'flow_pressure', 'flow_rate', 'flow_temp', 'load', 'oil_temp', 'power', 'temp_rate_5min', 'voltage_mean_measured', 'voltage_uv', 'voltage_vw']
+Traceback (most recent call last):
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf_classification.py", line 194, in <module>
+    if __name__=='__main__': main()
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf_classification.py", line 173, in main
+    df=prepare_data(raw,args.device_id,args.start_date,args.end_date,args.comcode)
+  File "D:\__PROJECTed\__KIS\__AI\megacom\AI_waytogo\RESEARCH\MEGACOM\UI\traing-f1-ui\train_cf_classification.py", line 86, in prepare_data
+    if not FEATURES or not df.loc[df.running,'oil_temp'].notna().any(): raise ValueError('No usable running data')
+ValueError: No usable running data

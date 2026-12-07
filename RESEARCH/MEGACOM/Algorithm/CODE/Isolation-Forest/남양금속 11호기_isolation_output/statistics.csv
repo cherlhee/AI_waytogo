@@ -1,0 +1,14 @@
+﻿item,count
+Total samples,348637
+Training samples,243360
+Validation samples,55760
+Test samples,49517
+Current stopped,14650
+Frequency stopped,14686
+Stopped total,14693
+Invalid sensors,0
+Isolation outliers,1160
+Protected samples,87970
+Isolation removed,671
+Total excluded,15364
+Remaining samples,333273

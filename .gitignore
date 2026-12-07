@@ -1,2 +1,9 @@
 .obsidian/workspace.json
 RESEARCH/MEGACOM/Algorithm/CODE/CF/CSV_results/*.csv
+# MEGACOM large data files
+analyzed_data.csv
+clustering_result.csv
+cleaned_data.csv
+.obsidian/workspace.json
+
+**/dataset/
