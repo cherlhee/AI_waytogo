@@ -1,0 +1,137 @@
+{
+  "company": "GLOBAL",
+  "model": "global lstm regression training",
+  "devices": [
+    [
+      "C00088",
+      "R00012",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\남양금속_11호기_comcode.csv"
+    ],
+    [
+      "C000136",
+      "P00118",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\(주)대신_2호기.csv"
+    ],
+    [
+      "C00110",
+      "P00067",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\삼성공업 1호기 25_12_26_12.csv"
+    ],
+    [
+      "P0351",
+      "P00111",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\(주)배터리솔루션즈_1호기.csv"
+    ],
+    [
+      "P0351",
+      "P00112",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\(주)배터리솔루션즈_2호기.csv"
+    ],
+    [
+      "C00088",
+      "R00016",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\남양금속_13호기_comcode.csv"
+    ],
+    [
+      "C00075",
+      "P00073",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\대구정밀_3동1호기.csv"
+    ],
+    [
+      "C00075",
+      "P00075",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\대구정밀_3동3호기.csv"
+    ],
+    [
+      "P0082",
+      "P00122",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\신명하이텍 1호기 25_12_26_12.csv"
+    ],
+    [
+      "C00063",
+      "P00047",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\유진제지 1호기 25_12_26_12.csv"
+    ],
+    [
+      "C00063",
+      "P00056",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\유진제지 2호기 25_12_26_12.csv"
+    ],
+    [
+      "P0328",
+      "P00094",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\태창공업(주)성주공장1호기.csv"
+    ],
+    [
+      "P0328",
+      "P00085",
+      "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\태창공업(주)성주공장2호기.csv"
+    ]
+  ],
+  "arguments": [
+    "--horizons",
+    "10,30,60,120",
+    "--epochs",
+    "100",
+    "--batch-size",
+    "512",
+    "--sequence-length",
+    "12",
+    "--learning-rate",
+    "0.001",
+    "--device",
+    "C00088",
+    "R00012",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\남양금속_11호기_comcode.csv",
+    "--device",
+    "C000136",
+    "P00118",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\(주)대신_2호기.csv",
+    "--device",
+    "C00110",
+    "P00067",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\삼성공업 1호기 25_12_26_12.csv",
+    "--device",
+    "P0351",
+    "P00111",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\(주)배터리솔루션즈_1호기.csv",
+    "--device",
+    "P0351",
+    "P00112",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\(주)배터리솔루션즈_2호기.csv",
+    "--device",
+    "C00088",
+    "R00016",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\남양금속_13호기_comcode.csv",
+    "--device",
+    "C00075",
+    "P00073",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\대구정밀_3동1호기.csv",
+    "--device",
+    "C00075",
+    "P00075",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\대구정밀_3동3호기.csv",
+    "--device",
+    "P0082",
+    "P00122",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\신명하이텍 1호기 25_12_26_12.csv",
+    "--device",
+    "C00063",
+    "P00047",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\유진제지 1호기 25_12_26_12.csv",
+    "--device",
+    "C00063",
+    "P00056",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\유진제지 2호기 25_12_26_12.csv",
+    "--device",
+    "P0328",
+    "P00094",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\태창공업(주)성주공장1호기.csv",
+    "--device",
+    "P0328",
+    "P00085",
+    "C:\\CHERLHEE\\AI_waytogo\\RESEARCH\\MEGACOM\\UI\\UI\\traing_ui\\dataset\\태창공업(주)성주공장2호기.csv"
+  ],
+  "exit_code": 0,
+  "completed": true
+}

@@ -1,0 +1,86 @@
+{
+  "features": [
+    "oil_temp",
+    "load",
+    "power",
+    "current_u",
+    "current_v",
+    "current_w",
+    "voltage_uv",
+    "voltage_vw",
+    "temp_rate_5min",
+    "current_mean",
+    "current_unbalance_pct",
+    "voltage_mean_measured"
+  ],
+  "horizons": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "sampling_min": 5,
+  "sequence_length": 12,
+  "architecture": "LSTM64-LSTM32-Dense32",
+  "label_type": "temperature_at_horizon",
+  "training_devices": [
+    {
+      "comcode": "C00088",
+      "device_id": "R00012"
+    },
+    {
+      "comcode": "C000136",
+      "device_id": "P00118"
+    },
+    {
+      "comcode": "C00110",
+      "device_id": "P00067"
+    },
+    {
+      "comcode": "P0351",
+      "device_id": "P00111"
+    },
+    {
+      "comcode": "P0351",
+      "device_id": "P00112"
+    },
+    {
+      "comcode": "C00088",
+      "device_id": "R00016"
+    },
+    {
+      "comcode": "C00075",
+      "device_id": "P00073"
+    },
+    {
+      "comcode": "C00075",
+      "device_id": "P00075"
+    },
+    {
+      "comcode": "P0082",
+      "device_id": "P00122"
+    },
+    {
+      "comcode": "C00063",
+      "device_id": "P00047"
+    },
+    {
+      "comcode": "C00063",
+      "device_id": "P00056"
+    },
+    {
+      "comcode": "P0328",
+      "device_id": "P00094"
+    },
+    {
+      "comcode": "P0328",
+      "device_id": "P00085"
+    }
+  ],
+  "skipped_devices": [],
+  "plot_device": [
+    "C00088",
+    "R00012"
+  ],
+  "best_val_loss": 0.2575504955370693
+}
